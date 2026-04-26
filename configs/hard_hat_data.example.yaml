@@ -1,0 +1,7 @@
+path: /absolute/path/to/hard-hat-dataset
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: hard_hat

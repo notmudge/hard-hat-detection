@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hard-hat-detection"
+version = "0.1.0"
+description = "Portfolio-ready hard hat detection project for construction safety images."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Mudge" }
+]
+dependencies = [
+  "opencv-python>=4.10.0",
+  "pillow>=10.4.0",
+  "pyyaml>=6.0.2",
+  "streamlit>=1.44.0",
+  "ultralytics>=8.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.11.0",
+]
+
+[project.scripts]
+hard-hat-train = "hard_hat_detection.train:main"
+hard-hat-predict = "hard_hat_detection.predict:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
