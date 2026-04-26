@@ -2,7 +2,7 @@
 
 Portfolio-ready computer vision project for detecting hard hats in construction images.
 
-![Project pipeline](/Users/mudge/Documents/New%20project/assets/diagrams/project-pipeline.svg)
+![Project pipeline](https://github.com/notmudge/hard-hat-detection/blob/main/assets/diagrams/project-pipeline.svg)
 
 ## Project overview
 
