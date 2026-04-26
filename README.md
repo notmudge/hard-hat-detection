@@ -102,7 +102,17 @@ pip install -e .
 
 ### 2. Prepare your dataset
 
-Copy the example config and point it to your YOLO dataset:
+You can either download a public PPE dataset or point the project at a dataset you already have.
+
+Example download:
+
+```bash
+hard-hat-download
+```
+
+By default this downloads the public Hugging Face PPE dataset zip into `data/raw/` and extracts it.
+
+Then copy the example config and point it to your YOLO dataset:
 
 ```bash
 cp configs/hard_hat_data.example.yaml configs/hard_hat_data.yaml
@@ -114,7 +124,7 @@ If you want to merge several public YOLO datasets into one `hard_hat` dataset, u
 
 ```bash
 hard-hat-prepare \
-  --source /path/to/dataset_one \
+  --source data/raw/PPE_Detection/PPE \
   --source /path/to/dataset_two \
   --output data/processed/hard_hat_yolo
 ```
