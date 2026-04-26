@@ -3,9 +3,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ultralytics import YOLO
+from hard_hat_detection.utils import configure_runtime_environment, ensure_path_exists
 
-from hard_hat_detection.utils import ensure_path_exists
+configure_runtime_environment()
+
+from ultralytics import YOLO
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,6 +34,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     data_path = ensure_path_exists(args.data, "Dataset config")
+    project_dir = Path(args.project).expanduser().resolve()
 
     model = YOLO(args.model)
     model.train(
@@ -39,13 +42,13 @@ def main() -> None:
         epochs=args.epochs,
         imgsz=args.imgsz,
         batch=args.batch,
-        project=args.project,
+        project=str(project_dir),
         name=args.name,
         device=args.device,
         exist_ok=True,
     )
 
-    print(f"Training finished. Results saved under {Path(args.project).resolve() / args.name}")
+    print(f"Training finished. Results saved under {project_dir / args.name}")
 
 
 if __name__ == "__main__":

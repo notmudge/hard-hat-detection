@@ -5,6 +5,11 @@ from tempfile import NamedTemporaryFile
 
 import streamlit as st
 from PIL import Image
+
+from hard_hat_detection.utils import configure_runtime_environment
+
+configure_runtime_environment()
+
 from ultralytics import YOLO
 
 

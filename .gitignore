@@ -1,12 +1,14 @@
 .DS_Store
 .env
 .venv/
+.venv_test/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
 
 # Data and experiment outputs
 data/raw/*
@@ -19,6 +21,7 @@ models/*
 !models/.gitkeep
 runs/*
 !runs/.gitkeep
+yolo11n.pt
 
 # Streamlit
 .streamlit/secrets.toml

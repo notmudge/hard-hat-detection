@@ -124,7 +124,7 @@ If you want to merge several public YOLO datasets into one `hard_hat` dataset, u
 
 ```bash
 hard-hat-prepare \
-  --source data/raw/PPE_Detection/PPE \
+  --source data/raw/PPE_Detection \
   --source /path/to/dataset_two \
   --output data/processed/hard_hat_yolo
 ```
@@ -180,7 +180,27 @@ See [docs/dataset-sources.md](docs/dataset-sources.md) for notes on how to use t
 
 ## Results
 
-Use this section to show the first trained model once you have real data. A template is included at [reports/results-template.md](reports/results-template.md).
+First baseline run summary:
+
+- dataset: public Hugging Face PPE dataset, normalized to one class `hard_hat`
+- images: `1246` total
+- split: `793` train / `169` validation / `284` test
+- hard-hat boxes: `2703`
+- model: `yolo11n`
+- image size: `416`
+- batch size: `8`
+- device: `CPU`
+
+Current baseline metrics from the first usable checkpoint:
+
+| Split | Precision | Recall | mAP50 | mAP50-95 |
+| --- | --- | --- | --- | --- |
+| Validation | 0.667 | 0.514 | 0.569 | 0.283 |
+| Test | 0.707 | 0.551 | 0.621 | 0.338 |
+
+Test-set inference speed for the baseline checkpoint was about `70.5 ms/image` on CPU.
+
+A reusable template for future experiments is included at [reports/results-template.md](reports/results-template.md).
 
 Recommended metrics to report:
 

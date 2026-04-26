@@ -69,7 +69,13 @@ def resolve_split_dir(dataset_root: Path, split_value: str) -> Path:
     split_path = Path(split_value)
     if split_path.is_absolute():
         return split_path
-    return (dataset_root / split_path).resolve()
+    direct_path = (dataset_root / split_path).resolve()
+    if direct_path.exists():
+        return direct_path
+
+    normalized_parts = [part for part in split_path.parts if part != ".."]
+    fallback_path = (dataset_root / Path(*normalized_parts)).resolve()
+    return fallback_path
 
 
 def find_image_for_label(label_path: Path, images_dir: Path) -> Path | None:

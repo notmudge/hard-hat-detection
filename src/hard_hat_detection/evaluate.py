@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import argparse
 
-from ultralytics import YOLO
+from hard_hat_detection.utils import configure_runtime_environment, ensure_path_exists
 
-from hard_hat_detection.utils import ensure_path_exists
+configure_runtime_environment()
+
+from ultralytics import YOLO
 
 
 def parse_args() -> argparse.Namespace:

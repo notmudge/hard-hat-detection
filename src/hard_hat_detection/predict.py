@@ -3,9 +3,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ultralytics import YOLO
+from hard_hat_detection.utils import configure_runtime_environment, ensure_path_exists
 
-from hard_hat_detection.utils import ensure_path_exists
+configure_runtime_environment()
+
+from ultralytics import YOLO
 
 
 def parse_args() -> argparse.Namespace:
@@ -30,6 +32,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     model_path = ensure_path_exists(args.model, "Model")
+    project_dir = Path(args.project).expanduser().resolve()
 
     source: str | int
     if args.source.isdigit():
@@ -41,7 +44,7 @@ def main() -> None:
     results = model.predict(
         source=source,
         conf=args.conf,
-        project=args.project,
+        project=str(project_dir),
         name=args.name,
         save=args.save,
         exist_ok=True,
@@ -49,7 +52,7 @@ def main() -> None:
 
     print(f"Prediction complete. Frames processed: {len(results)}")
     if args.save:
-        print(f"Saved outputs under {(Path(args.project) / args.name).resolve()}")
+        print(f"Saved outputs under {(project_dir / args.name).resolve()}")
 
 
 if __name__ == "__main__":

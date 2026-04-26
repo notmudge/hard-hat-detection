@@ -7,7 +7,7 @@ name = "hard-hat-detection"
 version = "0.1.0"
 description = "Portfolio-ready hard hat detection project for construction safety images."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.9"
 authors = [
   { name = "Mudge" }
 ]
@@ -40,4 +40,4 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py39"
