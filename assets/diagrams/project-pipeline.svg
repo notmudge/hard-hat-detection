@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Hard hat detection project pipeline</title>
+  <desc id="desc">A simple flow diagram showing data sourcing, normalization, model training, evaluation, and demo deployment.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f6efe6"/>
+      <stop offset="100%" stop-color="#e8f0e6"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7faf8"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #16302b; }
+      .subtitle { font: 400 17px Arial, sans-serif; fill: #37544b; }
+      .card-title { font: 700 20px Arial, sans-serif; fill: #16302b; }
+      .card-text { font: 400 15px Arial, sans-serif; fill: #37544b; }
+      .label { font: 700 15px Arial, sans-serif; fill: #24453d; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#bg)" />
+  <text x="60" y="70" class="title">Hard Hat Detection Workflow</text>
+  <text x="60" y="102" class="subtitle">Public datasets plus site images, normalized into one YOLO training pipeline.</text>
+
+  <g transform="translate(50 150)">
+    <rect width="210" height="170" rx="18" fill="url(#card)" stroke="#b8c9c0" />
+    <text x="22" y="38" class="card-title">1. Source Data</text>
+    <text x="22" y="72" class="card-text">Roboflow</text>
+    <text x="22" y="98" class="card-text">Mendeley</text>
+    <text x="22" y="124" class="card-text">Hugging Face</text>
+    <text x="22" y="150" class="card-text">Site photos</text>
+  </g>
+
+  <g transform="translate(290 150)">
+    <rect width="210" height="170" rx="18" fill="url(#card)" stroke="#b8c9c0" />
+    <text x="22" y="38" class="card-title">2. Normalize Labels</text>
+    <text x="22" y="72" class="card-text">Map helmet aliases</text>
+    <text x="22" y="98" class="card-text">Keep class 0 only</text>
+    <text x="22" y="124" class="card-text">Merge train/val/test</text>
+    <text x="22" y="150" class="card-text">Export YOLO dataset</text>
+  </g>
+
+  <g transform="translate(530 150)">
+    <rect width="210" height="170" rx="18" fill="url(#card)" stroke="#b8c9c0" />
+    <text x="22" y="38" class="card-title">3. Train Model</text>
+    <text x="22" y="72" class="card-text">Ultralytics YOLO</text>
+    <text x="22" y="98" class="card-text">Transfer learning</text>
+    <text x="22" y="124" class="card-text">50+ epochs</text>
+    <text x="22" y="150" class="card-text">Best checkpoint saved</text>
+  </g>
+
+  <g transform="translate(770 150)">
+    <rect width="210" height="170" rx="18" fill="url(#card)" stroke="#b8c9c0" />
+    <text x="22" y="38" class="card-title">4. Evaluate</text>
+    <text x="22" y="72" class="card-text">Precision</text>
+    <text x="22" y="98" class="card-text">Recall</text>
+    <text x="22" y="124" class="card-text">mAP50 and mAP50-95</text>
+    <text x="22" y="150" class="card-text">Failure analysis</text>
+  </g>
+
+  <g transform="translate(1010 150)">
+    <rect width="140" height="170" rx="18" fill="url(#card)" stroke="#b8c9c0" />
+    <text x="20" y="38" class="card-title">5. Demo</text>
+    <text x="20" y="82" class="card-text">Upload photo</text>
+    <text x="20" y="108" class="card-text">Run detection</text>
+    <text x="20" y="134" class="card-text">Show boxes</text>
+  </g>
+
+  <g fill="none" stroke="#59776d" stroke-width="4" stroke-linecap="round">
+    <path d="M260 235 H286" />
+    <path d="M500 235 H526" />
+    <path d="M740 235 H766" />
+    <path d="M980 235 H1006" />
+  </g>
+  <g fill="#59776d">
+    <path d="M286 228 l12 7 -12 7 z" />
+    <path d="M526 228 l12 7 -12 7 z" />
+    <path d="M766 228 l12 7 -12 7 z" />
+    <path d="M1006 228 l12 7 -12 7 z" />
+  </g>
+
+  <text x="92" y="356" class="label">Portfolio angle: data sourcing, label cleanup, evaluation discipline, and applied deployment.</text>
+</svg>

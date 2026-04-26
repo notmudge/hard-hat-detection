@@ -28,6 +28,8 @@ dev = [
 [project.scripts]
 hard-hat-train = "hard_hat_detection.train:main"
 hard-hat-predict = "hard_hat_detection.predict:main"
+hard-hat-eval = "hard_hat_detection.evaluate:main"
+hard-hat-prepare = "hard_hat_detection.prepare_dataset:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

@@ -23,9 +23,11 @@ Starting with one class reduces label noise and makes debugging easier.
 Combine several sources instead of relying on one small dataset:
 
 1. Roboflow Universe PPE or hard-hat datasets
-2. Hugging Face PPE datasets
-3. Open Images for extra `person` images if you later add more classes
+2. Mendeley PPE datasets with YOLO labels
+3. Hugging Face PPE datasets
 4. Your own site images if you can collect them legally
+
+See [dataset-sources.md](dataset-sources.md) for the current source links.
 
 ## Dataset quality checklist
 
@@ -69,3 +71,14 @@ Aim for:
 - train, validate, and test split
 
 That is enough to produce a credible first portfolio result.
+
+## Normalization workflow
+
+If you collect multiple public YOLO datasets:
+
+1. download them into separate folders outside the repo or under `data/raw/`
+2. confirm which class names map to hard hats
+3. run `hard-hat-prepare` to standardize those labels into one class
+4. point `configs/hard_hat_data.yaml` at the prepared output
+
+The prep command preserves split structure where possible and rewrites all matched hard-hat classes to YOLO class `0`.

@@ -2,11 +2,14 @@
 
 Portfolio-ready computer vision project for detecting hard hats in construction images.
 
+![Project pipeline](/Users/mudge/Documents/New%20project/assets/diagrams/project-pipeline.svg)
+
 ## Project overview
 
 This project trains an object detection model to identify people wearing hard hats on construction sites. It is designed as a practical portfolio piece with:
 
 - a reproducible training pipeline
+- a dataset preparation workflow for combining public PPE datasets
 - a command-line prediction workflow
 - a simple Streamlit demo for image upload and visualization
 - documentation on how to source and prepare training data
@@ -33,6 +36,9 @@ That keeps labeling simpler and makes the first model easier to train and explai
 .
 ├── app/
 │   └── streamlit_app.py
+├── assets/
+│   └── diagrams/
+│       └── project-pipeline.svg
 ├── configs/
 │   └── hard_hat_data.example.yaml
 ├── data/
@@ -40,12 +46,17 @@ That keeps labeling simpler and makes the first model easier to train and explai
 │   ├── processed/
 │   └── raw/
 ├── docs/
-│   └── dataset-guide.md
+│   ├── dataset-guide.md
+│   └── dataset-sources.md
 ├── models/
+├── reports/
+│   └── results-template.md
 ├── runs/
 ├── src/
 │   └── hard_hat_detection/
 │       ├── __init__.py
+│       ├── evaluate.py
+│       ├── prepare_dataset.py
 │       ├── predict.py
 │       ├── train.py
 │       └── utils.py
@@ -60,7 +71,7 @@ Use a mix of:
 2. a smaller set of images collected from the target environment
 3. consistent YOLO-format labels
 
-Start with the sources in [docs/dataset-guide.md](docs/dataset-guide.md), then merge and normalize labels into one dataset.
+Start with the sources in [docs/dataset-sources.md](docs/dataset-sources.md), then follow the prep notes in [docs/dataset-guide.md](docs/dataset-guide.md).
 
 ## Expected dataset format
 
@@ -99,6 +110,17 @@ cp configs/hard_hat_data.example.yaml configs/hard_hat_data.yaml
 
 Then edit `configs/hard_hat_data.yaml`.
 
+If you want to merge several public YOLO datasets into one `hard_hat` dataset, use:
+
+```bash
+hard-hat-prepare \
+  --source /path/to/dataset_one \
+  --source /path/to/dataset_two \
+  --output data/processed/hard_hat_yolo
+```
+
+This keeps only the hard-hat boxes, standardizes them to class `0`, and builds one combined YOLO dataset.
+
 ### 3. Train the model
 
 ```bash
@@ -111,7 +133,15 @@ hard-hat-train \
 
 Training outputs will be saved under `runs/`.
 
-### 4. Run inference on one image
+### 4. Evaluate the trained model
+
+```bash
+hard-hat-eval \
+  --model runs/detect/hard-hat-exp/weights/best.pt \
+  --data configs/hard_hat_data.yaml
+```
+
+### 5. Run inference on one image
 
 ```bash
 hard-hat-predict \
@@ -120,11 +150,45 @@ hard-hat-predict \
   --save
 ```
 
-### 5. Launch the demo app
+### 6. Launch the demo app
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
+
+## Data sources
+
+Shortlist of useful sources for hard-hat work:
+
+- [Roboflow Universe construction/PPE datasets](https://roboflow.com/universe)
+- [Mendeley PPE dataset](https://data.mendeley.com/datasets/8vf7z6v5sb/1)
+- [Mendeley PPE YOLO dataset](https://data.mendeley.com/datasets/zkzghjvpn2/6)
+- [Hugging Face PPE Detection dataset](https://huggingface.co/datasets/51ddhesh/PPE_Detection)
+- [Open Images overview](https://storage.googleapis.com/openimages/web/factsfigures.html)
+
+See [docs/dataset-sources.md](docs/dataset-sources.md) for notes on how to use them.
+
+## Results
+
+Use this section to show the first trained model once you have real data. A template is included at [reports/results-template.md](reports/results-template.md).
+
+Recommended metrics to report:
+
+- `precision`
+- `recall`
+- `mAP50`
+- `mAP50-95`
+- inference speed per image
+
+Recommended visuals to add after training:
+
+- 2 to 4 validation predictions with bounding boxes
+- 1 failure case with a short explanation
+- 1 screenshot of the Streamlit demo
+
+## Demo
+
+The app is in [app/streamlit_app.py](app/streamlit_app.py). After training your first model, save the best checkpoint to `models/best.pt` or point the app to the run checkpoint directly.
 
 ## Portfolio talking points
 
@@ -133,17 +197,10 @@ This repo is structured so you can discuss:
 - dataset sourcing and label normalization
 - transfer learning for object detection
 - evaluation with precision, recall, and mAP
+- dataset merging and label normalization across multiple public sources
 - failure cases such as occlusion, distance, and low lighting
 - lightweight deployment with a simple demo app
 
-## Suggested next steps
-
-- add `person` and `no_hard_hat` classes
-- compare `yolo11n` vs `yolo11s`
-- add experiment tracking metrics to the README
-- deploy the demo to Streamlit Community Cloud or Hugging Face Spaces
-- add example predictions as screenshots or GIFs once the model is trained
-
 ## License
 
-Add a license before publishing publicly. `MIT` is usually the simplest choice for a portfolio repo.
+This repository is licensed under `MIT`. See [LICENSE](LICENSE).

@@ -1,0 +1,7 @@
+path: /Users/mudge/Documents/New project/data/processed/hard_hat_yolo
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: hard_hat
